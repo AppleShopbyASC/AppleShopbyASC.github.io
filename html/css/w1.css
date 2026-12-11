@@ -3479,4 +3479,25 @@ html:lang(vi).book .w1 :is(p,li,.d,.t,.tag,h3,td,th,figcaption,.kq,.lead,summary
 .prow.lrow .seg{flex-wrap:wrap}
 .prow.lrow .seg button{min-width:auto;padding:0 14px;font-size:16px}
 
+/* ---------- mobile .ibar & 320px overflow fixes ---------- */
+@media(max-width:600px){
+ .w1 .ibar .in{width:calc(100% - 24px);gap:6px}
+ .w1 .ibar .back{margin-left:-6px;padding:0 8px;gap:4px;font-size:15px;min-width:0}
+ .w1 .ibar .doc{min-width:0;overflow:hidden}
+ .w1 .ibar .doc .dn,.w1 .ibar .doc .cn{max-width:100%;font-size:13px}
+ .w1 .chbtn{margin-right:0;padding:0 10px;gap:6px;font-size:15px}
+ .w1 .chbtn .n{min-width:0;font-size:14px}
+ .entry{width:calc(100% - 24px)!important;max-width:100%!important}
+ .split-left,.split-right,.split-box>*{min-width:0!important}
+ .split-box .nw{white-space:normal!important}
+}
+@media(max-width:420px){
+ .w1 .chbtn .n{display:none}
+}
+@media(max-width:359px){
+ .nw{white-space:normal!important}
+ .w1 .col{width:calc(100% - 24px)}
+ .w1 .hero h1{font-size:36px;line-height:1.25}
+}
+
 
