@@ -3475,5 +3475,8 @@ html:lang(vi).book .w1 :is(p,li,.d,.t,.tag,h3,td,th,figcaption,.kq,.lead,summary
 @media(max-width:960px){
  .ctop-r{justify-content:flex-start;gap:10px}
 }
+.prow.lrow{margin-top:-16px;border-top:0;gap:12px;flex-wrap:wrap}
+.prow.lrow .seg{flex-wrap:wrap}
+.prow.lrow .seg button{min-width:auto;padding:0 14px;font-size:16px}
 
 

@@ -116,6 +116,24 @@ document.querySelectorAll('figure.dia').forEach(f=>{const src=f.querySelector(':
  src.replaceWith(b);b.appendChild(src);const l=document.createElement('span');l.className='zl';l.setAttribute('aria-hidden','true');l.innerHTML='<svg class="ic"><use href="#v-zoom"/></svg>'+UI.zoomLabel;b.appendChild(l);
  b.addEventListener('click',()=>{lastZ=b;const c=src.cloneNode(true);lb.querySelector('.box').replaceChildren(c);lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.cls').focus()})});
 document.querySelector('.dock .up').addEventListener('click',()=>BK.on?BK.prev():scrollTo({top:0}));
+(()=>{
+ const prow=document.querySelector('.panel .prow');if(!prow)return;
+ const lr=document.createElement('div');lr.className='prow lrow';
+ const file=(location.pathname.split('/').pop()||'guide.html');
+ const lbl={'zh-Hant':'語言',en:'Language',vi:'Ngôn ngữ'}[LANG];
+ const opts=[
+  {k:'zh-Hant',t:'繁體中文',p:LANG==='zh-Hant'?file:'../'+file},
+  {k:'en',t:'English',p:LANG==='en'?file:(LANG==='zh-Hant'?'en/'+file:'../en/'+file)},
+  {k:'vi',t:'Tiếng Việt',p:LANG==='vi'?file:(LANG==='zh-Hant'?'vi/'+file:'../vi/'+file)}
+ ];
+ lr.innerHTML='<span class="lab">'+lbl+'</span><div class="seg" role="group" aria-label="'+lbl+'">'+
+  opts.map(o=>'<button type="button" data-href="'+o.p+'" aria-pressed="'+(o.k===LANG)+'">'+o.t+'</button>').join('')+'</div>';
+ prow.after(lr);
+ lr.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  location.href=b.dataset.href+(location.hash||'');
+ }));
+})();
 
 
 
