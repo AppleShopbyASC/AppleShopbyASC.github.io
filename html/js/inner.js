@@ -1,3 +1,9 @@
+const LANG=(document.documentElement.lang||'zh-Hant').startsWith('en')?'en':((document.documentElement.lang||'').startsWith('vi')?'vi':'zh-Hant');
+const UI={
+ 'zh-Hant':{backHomeAria:'回 Mac 上手包首頁',backHome:'回上手包',backWinAria:'回 Windows 換 Mac 首頁',backInner:'回首頁',backCh1Aria:'回一開始的第一章',sep:'／',chWin1:'第 01 章・先看這張速查表',dnowWin1:'第 01 章　<b>先看這張速查表</b>',dnextWin2:'下一章：02 Ctrl 換成了 Command',chFmt:(n,t)=>'第 '+n+' 章・'+t,dnowFmt:(n,t)=>'第 '+n+' 章　<b>'+t+'</b>',zoomAria:'點圖放大：',zoomLabel:'點圖放大'},
+ en:{backHomeAria:'Back to Mac Starter Guide home',backHome:'Starter Guide',backWinAria:'Back to Switching from Windows home',backInner:'Home',backCh1Aria:'Back to Chapter 1',sep:' / ',chWin1:'Ch. 01 · Quick Reference First',dnowWin1:'Ch. 01　<b>Quick Reference First</b>',dnextWin2:'Next: 02 Ctrl Becomes Command',chFmt:(n,t)=>'Ch. '+n+' · '+t,dnowFmt:(n,t)=>'Ch. '+n+'　<b>'+t+'</b>',zoomAria:'Zoom image: ',zoomLabel:'Zoom in'},
+ vi:{backHomeAria:'Về trang chủ Hướng dẫn Mac',backHome:'Trang chính',backWinAria:'Về trang chủ Chuyển từ Windows sang Mac',backInner:'Trang đầu',backCh1Aria:'Về Chương 1',sep:' / ',chWin1:'Chương 01 · Xem bảng tra cứu nhanh trước',dnowWin1:'Chương 01　<b>Xem bảng tra cứu nhanh trước</b>',dnextWin2:'Tiếp theo: 02 Ctrl đổi thành Command',chFmt:(n,t)=>'Chương '+n+' · '+t,dnowFmt:(n,t)=>'Chương '+n+'　<b>'+t+'</b>',zoomAria:'Phóng to hình: ',zoomLabel:'Phóng to'}
+}[LANG];
 const chs=[...document.querySelectorAll('section.ch')],prog=document.querySelector('.prog'),cbn=document.querySelector('.chbtn .n'),panel=document.getElementById('panel'),cb=document.querySelector('.chbtn');
 const dock=document.querySelector('.dock'),dnow=document.querySelector('.dock .now'),dnext=document.querySelector('.dock .nx'),NX=JSON.parse(document.getElementById('nx').textContent);
 let cur=0;
@@ -9,24 +15,24 @@ function updateBack(){
  if(ENT){
   if(PG.entry){
    bbtn.href='index.html';
-   bbtn.setAttribute('aria-label','回 Mac 上手包首頁');
-   if(lb)lb.textContent='回上手包';
+   bbtn.setAttribute('aria-label',UI.backHomeAria);
+   if(lb)lb.textContent=UI.backHome;
   }else{
    bbtn.href='windows.html';
-   bbtn.setAttribute('aria-label','回 Windows 換 Mac 首頁');
-   if(lb)lb.textContent='回首頁';
+   bbtn.setAttribute('aria-label',UI.backWinAria);
+   if(lb)lb.textContent=UI.backInner;
   }
  }else{
   const h=location.hash;
   const isStart=(PG.cur===0&&(!BK.on||BK.page===0)&&(!h||h==='#ch-1'));
   if(isStart){
    bbtn.href='index.html';
-   bbtn.setAttribute('aria-label','回 Mac 上手包首頁');
-   if(lb)lb.textContent='回上手包';
+   bbtn.setAttribute('aria-label',UI.backHomeAria);
+   if(lb)lb.textContent=UI.backHome;
   }else{
    bbtn.href='#ch-1';
-   bbtn.setAttribute('aria-label','回一開始的第一章');
-   if(lb)lb.textContent='回首頁';
+   bbtn.setAttribute('aria-label',UI.backCh1Aria);
+   if(lb)lb.textContent=UI.backInner;
   }
  }
 }
@@ -57,14 +63,14 @@ if(bbtn){
 const BK={on:false,page:0,pages:[],handle(){return false},sync(){},frac(){return 0},prev(){}};
 function onScroll(){const h=document.documentElement;document.querySelector('.ibar').classList.toggle('sc',h.scrollTop>4);prog.style.width=(PG.entry?0:(PG.cur+(BK.on?BK.frac():h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)))/chs.length*100)+'%';
  let c=PG.cur;
- const preS=PG.entry;if(c!==cur||!onScroll.d||preS!==onScroll.p){cur=c;onScroll.d=1;onScroll.p=preS;const s=chs[c];cbn.textContent=s.dataset.no+'／'+s.dataset.total;
+ const preS=PG.entry;if(c!==cur||!onScroll.d||preS!==onScroll.p){cur=c;onScroll.d=1;onScroll.p=preS;const s=chs[c];cbn.textContent=s.dataset.no+UI.sep+s.dataset.total;
   document.querySelectorAll('.ci[data-i]').forEach(a=>a.setAttribute('aria-current',+a.dataset.i===c));
-  const cn=document.querySelector('.ibar .cn');const pre=PG.entry;if(cn)cn.textContent=pre?'第 01 章・先看這張速查表':'第 '+s.dataset.no+' 章・'+s.dataset.title;document.querySelector('.ibar').style.setProperty('--cc',getComputedStyle(s).getPropertyValue('--cc'));
+  const cn=document.querySelector('.ibar .cn');const pre=PG.entry;if(cn)cn.textContent=pre?UI.chWin1:UI.chFmt(s.dataset.no,s.dataset.title);document.querySelector('.ibar').style.setProperty('--cc',getComputedStyle(s).getPropertyValue('--cc'));
   if(pre){
-   dnow.innerHTML='第 01 章　<b>先看這張速查表</b>';dnext.href='#ch-2';dnext.querySelector('.lb').textContent='下一章：02 Ctrl 換成了 Command';
+   dnow.innerHTML=UI.dnowWin1;dnext.href='#ch-2';dnext.querySelector('.lb').textContent=UI.dnextWin2;
    dnext.querySelector('use').setAttribute('href','#v-fw');
   }else{
-   dnow.innerHTML='第 '+s.dataset.no+' 章　<b>'+s.dataset.title+'</b>';const n=NX[c];dnext.href=n.href;dnext.querySelector('.lb').textContent=n.label;
+   dnow.innerHTML=UI.dnowFmt(s.dataset.no,s.dataset.title);const n=NX[c];dnext.href=n.href;dnext.querySelector('.lb').textContent=n.label;
    dnext.querySelector('use').setAttribute('href',n.ext?'#v-ext':'#v-fw')
   }updateBack();}}
 const hs=[...document.querySelectorAll('.ch h3[id]')];let curH=null;
@@ -93,7 +99,7 @@ function setPanel(open){panel.hidden=!open;cb.setAttribute('aria-expanded',open)
 cb.addEventListener('click',()=>setPanel(panel.hidden));const dch=document.querySelector('.dock .dch');if(dch)dch.addEventListener('click',()=>setPanel(true));const idoc=document.querySelector('.ibar .doc');if(idoc){idoc.style.cursor='default';idoc.removeAttribute('title');}
 panel.addEventListener('click',e=>{if(e.target===panel||e.target.closest('.pclose')||e.target.closest('.ci[href^="#"]'))setPanel(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!lb.hidden)closeLb();else if(!panel.hidden)setPanel(false)}});
-const q=document.getElementById('q');function filt(){const v=q.value.trim();let n=0;document.querySelectorAll('.clist li').forEach(li=>{const hit=!v||li.dataset.t.includes(v)||li.dataset.s.includes(v);li.hidden=!hit;if(hit)n++});document.querySelector('.cempty').hidden=n>0}
+const q=document.getElementById('q');function filt(){const v=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('.clist li').forEach(li=>{const hit=!v||li.dataset.t.toLowerCase().includes(v)||li.dataset.s.toLowerCase().includes(v);li.hidden=!hit;if(hit)n++});document.querySelector('.cempty').hidden=n>0}
 q.addEventListener('input',filt);document.querySelector('.field .clr').addEventListener('click',()=>{q.value='';filt();q.focus()});
 /* 文字大小：標準 100%、大 116%、特大 132%。倍率放在 --tz 與 BK.tz：
    翻頁模式由 book.js 對每個區塊套 zoom 後重新分頁（頁數會跟著增減）；第 2 冊入口與章節由 CSS 變數排版響應。
@@ -106,8 +112,8 @@ try{const sv=localStorage.getItem('mac-tz');if(sv&&TZV[sv])setTz(sv,false)}catch
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{setTz(b.dataset.fs,true);if(BK.on)BK.refit()}));
 const lb=document.getElementById('lb');let lastZ=null;function closeLb(){lb.hidden=true;document.body.style.overflow='';if(lastZ)lastZ.focus()}
 lb.querySelector('.cls').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('box'))closeLb()});
-document.querySelectorAll('figure.dia').forEach(f=>{const src=f.querySelector(':scope>.dia-img,:scope>img');if(!src)return;const b=document.createElement('button');b.type='button';b.className='zm';b.setAttribute('aria-label','點圖放大：'+(src.getAttribute('aria-label')||src.getAttribute('alt')||'圖'));
- src.replaceWith(b);b.appendChild(src);const l=document.createElement('span');l.className='zl';l.setAttribute('aria-hidden','true');l.innerHTML='<svg class="ic"><use href="#v-zoom"/></svg>點圖放大';b.appendChild(l);
+document.querySelectorAll('figure.dia').forEach(f=>{const src=f.querySelector(':scope>.dia-img,:scope>img');if(!src)return;const b=document.createElement('button');b.type='button';b.className='zm';b.setAttribute('aria-label',UI.zoomAria+(src.getAttribute('aria-label')||src.getAttribute('alt')||''));
+ src.replaceWith(b);b.appendChild(src);const l=document.createElement('span');l.className='zl';l.setAttribute('aria-hidden','true');l.innerHTML='<svg class="ic"><use href="#v-zoom"/></svg>'+UI.zoomLabel;b.appendChild(l);
  b.addEventListener('click',()=>{lastZ=b;const c=src.cloneNode(true);lb.querySelector('.box').replaceChildren(c);lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.cls').focus()})});
 document.querySelector('.dock .up').addEventListener('click',()=>BK.on?BK.prev():scrollTo({top:0}));
 

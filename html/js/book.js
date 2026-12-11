@@ -19,7 +19,14 @@ let ITEMS=[],pageOf=new Map(),keep=null,wantLast=false,restore=null,dir='n';
 const tzOf=it=>{const v=BK.tz||1,c=it.b.classList;
  if(it.isTr||v===1||c.contains('spread')||c.contains('key')||c.contains('open-row')||(it.b.matches('.metaphor')&&it.b.parentElement&&it.b.parentElement.matches('section.ch')))return '';
  return String(v)};
-const POS='mac-pos-'+(location.pathname.split('/').pop()||'index').replace('.html','');
+const LANG=(document.documentElement.lang||'zh-Hant').startsWith('en')?'en':((document.documentElement.lang||'').startsWith('vi')?'vi':'zh-Hant');
+const BUI={
+ 'zh-Hant':{chHead:(n,t)=>'第 '+n+' 章　'+t,topAria:'回到頂端',topTitle:'回到頂端',topLbl:'回頂端',prevAria:'上一頁',prevTitle:'上一頁（←）',prevLbl:'上一頁',nextLbl:'下一頁',nextCh:'下一章：',entryNow:'開始：<b>最常用到的對照操作</b>',entryNext:'下一章：01 先看這張速查表',pageNow:(no,t,p,n)=>'第 '+no+' 章　<b>'+t+'</b>　<span class="pgn">本章第 '+p+' / '+n+' 頁</span>'},
+ en:{chHead:(n,t)=>'Ch. '+n+'　'+t,topAria:'Back to top',topTitle:'Back to top',topLbl:'Top',prevAria:'Previous page',prevTitle:'Previous page (←)',prevLbl:'Previous',nextLbl:'Next',nextCh:'Next: ',entryNow:'Start: <b>Most Used Comparisons</b>',entryNext:'Next: 01 Quick Reference First',pageNow:(no,t,p,n)=>'Ch. '+no+'　<b>'+t+'</b>　<span class="pgn">Page '+p+' of '+n+'</span>'},
+ vi:{chHead:(n,t)=>'Chương '+n+'　'+t,topAria:'Về đầu trang',topTitle:'Về đầu trang',topLbl:'Đầu trang',prevAria:'Trang trước',prevTitle:'Trang trước (←)',prevLbl:'Trang trước',nextLbl:'Tiếp theo',nextCh:'Chương tiếp: ',entryNow:'Bắt đầu: <b>Thao tác đối chiếu thường dùng nhất</b>',entryNext:'Tiếp theo: 01 Xem bảng tra cứu nhanh trước',pageNow:(no,t,p,n)=>'Chương '+no+'　<b>'+t+'</b>　<span class="pgn">Trang '+p+' / '+n+'</span>'}
+}[LANG];
+const DOC_NAME=(document.querySelector('.ibar .dn')||{}).textContent||'Mac 新手上手分享包';
+const POS='mac-pos-'+(LANG==='zh-Hant'?'':LANG+'-')+(location.pathname.split('/').pop()||'index').replace('.html','');
 
 /* 書頁下緣內距（要和 CSS 的 section.ch.cur padding-bottom 一致） */
 const PAD_B=56,PAD_T=44;
@@ -56,6 +63,7 @@ document.querySelectorAll('.key .kq').forEach(q=>{
    這樣每一行都結束在子句的結尾，不會出現「常 / 穿鞋子」「打字 / 搜尋」這種把詞組拆在兩行的斷法。
    引號、括號裡的標點不算子句結尾（「拿那雙黑色的來」不會被切開）。重點句（.kq）已有自己的處理，不重複。 */
 (()=>{
+ if(LANG!=='zh-Hant')return;
  const END=/[，：；。！？]/,OPENQ=/[「『（]/,CLOSEQ=/[」』）]/;
  document.querySelectorAll('p, .d, figcaption').forEach(el=>{
   if(el.closest('.key,.pg-head,.pg-folio,nav,svg,table,summary')||el.matches('.kq,.punch,.lab,.tag,.src'))return;
@@ -86,7 +94,7 @@ document.querySelectorAll('.key .kq').forEach(q=>{
    用 Intl.Segmenter 把文字切成詞，在詞與詞之間放 <wbr>，再配合 CSS word-break:keep-all，
    換行就只會發生在詞的邊界和標點之後。標點前不放斷點，避免標點出現在行首。 */
 (()=>{
- if(typeof Intl==='undefined'||!Intl.Segmenter)return;
+ if(LANG!=='zh-Hant'||typeof Intl==='undefined'||!Intl.Segmenter)return;
  const seg=new Intl.Segmenter('zh-Hant',{granularity:'word'});
  const cjk=/[\u3400-\u9fff]/;
  const KIN=/([「『][^「『」』]{1,14}[」』][。，、：；？！」』）]*|[^\s。，、：；？！」』）「『（][。，、：；？！」』）]+|[「『（]+[^\s])/g;   /* 第一種：14 字以內的整段引號，當成一個不拆的單位 */
@@ -521,7 +529,7 @@ function showPage(p){
   if((vis.length===1||vis.every(it=>it.b.tagName==='LI'))&&used<room*.85)ch.style.paddingTop=Math.round(PAD_T+(room-used)*.4)+'px';
  }
  const c=chrome(ch);
- c.h.innerHTML='<span>第 '+ch.dataset.no+' 章　'+ch.dataset.title+'</span><span>Mac 新手上手分享包</span>';
+ c.h.innerHTML='<span>'+BUI.chHead(ch.dataset.no,ch.dataset.title)+'</span><span>'+DOC_NAME+'</span>';
  c.f.textContent=(p+1)+' / '+BK.pages.length;
  ch.dataset.dir=dir;ch.classList.remove('flip');void ch.offsetWidth;ch.classList.add('flip');
  try{if(!ENT)localStorage.setItem(POS,JSON.stringify({c:PG.cur,p}))}catch(e){}
@@ -610,21 +618,21 @@ Object.assign(BK,{
  sync(){
   const ico=dup.querySelector('use'),lb=dup.querySelector('.lb');
   if(!BK.on){
-   dup.setAttribute('aria-label','回到頂端');dup.title='回到頂端';ico&&ico.setAttribute('href','#v-up');if(lb)lb.textContent='回頂端';dup.disabled=false;return;
+   dup.setAttribute('aria-label',BUI.topAria);dup.title=BUI.topTitle;ico&&ico.setAttribute('href','#v-up');if(lb)lb.textContent=BUI.topLbl;dup.disabled=false;return;
   }
   const last=BK.page>=BK.pages.length-1,n=BK.pages.length;
-  dup.setAttribute('aria-label','上一頁');dup.title='上一頁（←）';ico&&ico.setAttribute('href','#v-bk');if(lb)lb.textContent='上一頁';
+  dup.setAttribute('aria-label',BUI.prevAria);dup.title=BUI.prevTitle;ico&&ico.setAttribute('href','#v-bk');if(lb)lb.textContent=BUI.prevLbl;
   dup.disabled=PG.entry||(PG.cur===0&&BK.page===0&&!ENT);
   if(PG.entry){
-   dnow.innerHTML='開始：<b>最常用到的對照操作</b>';
+   dnow.innerHTML=BUI.entryNow;
    dnext.href='#ch-1';
-   dnext.querySelector('.lb').textContent='下一章：01 先看這張速查表';
+   dnext.querySelector('.lb').textContent=BUI.entryNext;
   }else{
    const s=chs[PG.cur];if(!s)return;
-   dnow.innerHTML='第 '+s.dataset.no+' 章　<b>'+s.dataset.title+'</b>　<span class="pgn">本章第 '+(BK.page+1)+' / '+n+' 頁</span>';
+   dnow.innerHTML=BUI.pageNow(s.dataset.no,s.dataset.title,BK.page+1,n);
    /* 最後一頁的按鈕直接寫出下一章叫什麼，新手不用猜按下去會到哪裡 */
    const nc=chs[PG.cur+1];
-   dnext.querySelector('.lb').textContent=!last?'下一頁':(nc?'下一章：'+nc.dataset.title:NX[PG.cur].label);
+   dnext.querySelector('.lb').textContent=!last?BUI.nextLbl:(nc?BUI.nextCh+nc.dataset.title:NX[PG.cur].label);
   }
   markOutline();
   if(typeof updateBack==='function')updateBack();
