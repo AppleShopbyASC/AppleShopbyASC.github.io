@@ -78,8 +78,9 @@ function onSec(){let h=null;hs.forEach(x=>{if(x.offsetParent&&x.getBoundingClien
 addEventListener('scroll',()=>{onScroll();onSec()},{passive:true});
 /* 分頁式閱讀：一次只顯示一章，按「下一章」才換頁，滾輪不會滑進下一章。
    網址 #ch-N 顯示第 N 章；#c1-h2、#q-xxx 這類段落錨點會先顯示它所在的章再捲到該處。 */
+function safeDecodeHash(raw){try{return decodeURIComponent(raw)}catch(e){return ''}}
 function route(){
- const id=decodeURIComponent(location.hash.slice(1));let t=id?document.getElementById(id):null,ci=-1,ent=false;
+ const id=safeDecodeHash(location.hash.slice(1));let t=id?document.getElementById(id):null,ci=-1,ent=false;
  if(t){const o=t.closest('section.ch');if(o)ci=chs.indexOf(o);else if(ENT&&ENT.contains(t))ent=true}
  if(ci<0&&!ent){t=null;if(ENT)ent=true;else ci=0}
  PG.entry=ent;PG.cur=Math.max(ci,0);
@@ -106,10 +107,10 @@ q.addEventListener('input',filt);document.querySelector('.field .clr').addEventL
    選擇記在 localStorage（mac-tz），下次打開還在。 */
 const TZV={'20px':1,'22px':1.16,'24px':1.32};
 function setTz(fs,save){const v=TZV[fs]||1;BK.tz=v;document.documentElement.style.setProperty('--tz',v);document.documentElement.style.setProperty('--fs',fs);if(ENT)ENT.style.zoom='';
- document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fs===fs));
+ document.querySelectorAll('.seg button[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fs===fs));
  if(save)try{localStorage.setItem('mac-tz',fs)}catch(e){}}
 try{const sv=localStorage.getItem('mac-tz');if(sv&&TZV[sv])setTz(sv,false)}catch(e){}
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{setTz(b.dataset.fs,true);if(BK.on)BK.refit()}));
+document.querySelectorAll('.seg button[data-fs]').forEach(b=>b.addEventListener('click',()=>{setTz(b.dataset.fs,true);if(BK.on)BK.refit()}));
 const lb=document.getElementById('lb');let lastZ=null;function closeLb(){lb.hidden=true;document.body.style.overflow='';if(lastZ)lastZ.focus()}
 lb.querySelector('.cls').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('box'))closeLb()});
 document.querySelectorAll('figure.dia').forEach(f=>{const src=f.querySelector(':scope>.dia-img,:scope>img');if(!src)return;const b=document.createElement('button');b.type='button';b.className='zm';b.setAttribute('aria-label',UI.zoomAria+(src.getAttribute('aria-label')||src.getAttribute('alt')||''));
@@ -119,20 +120,27 @@ document.querySelector('.dock .up').addEventListener('click',()=>BK.on?BK.prev()
 (()=>{
  const prow=document.querySelector('.panel .prow');if(!prow)return;
  const lr=document.createElement('div');lr.className='prow lrow';
- const file=(location.pathname.split('/').pop()||'guide.html');
+ const rawFile=(location.pathname.split('/').pop()||'guide.html');
+ const file=(rawFile==='windows.html'||rawFile==='windows')?'windows.html':'guide.html';
  const lbl={'zh-Hant':'語言',en:'Language',vi:'Ngôn ngữ'}[LANG];
  const opts=[
   {k:'zh-Hant',t:'繁體中文',p:LANG==='zh-Hant'?file:'../'+file},
   {k:'en',t:'English',p:LANG==='en'?file:(LANG==='zh-Hant'?'en/'+file:'../en/'+file)},
   {k:'vi',t:'Tiếng Việt',p:LANG==='vi'?file:(LANG==='zh-Hant'?'vi/'+file:'../vi/'+file)}
  ];
- lr.innerHTML='<span class="lab">'+lbl+'</span><div class="seg" role="group" aria-label="'+lbl+'">'+
-  opts.map(o=>'<button type="button" data-href="'+o.p+'" aria-pressed="'+(o.k===LANG)+'">'+o.t+'</button>').join('')+'</div>';
+ const lab=document.createElement('span');lab.className='lab';lab.textContent=lbl;
+ const seg=document.createElement('div');seg.className='seg';seg.setAttribute('role','group');seg.setAttribute('aria-label',lbl);
+ opts.forEach(o=>{
+  const b=document.createElement('button');b.type='button';b.textContent=o.t;b.setAttribute('aria-pressed',String(o.k===LANG));
+  b.addEventListener('click',()=>{
+   if(b.getAttribute('aria-pressed')==='true')return;
+   const h=safeDecodeHash(location.hash.slice(1))?location.hash:'';
+   location.href=o.p+h;
+  });
+  seg.appendChild(b);
+ });
+ lr.append(lab,seg);
  prow.after(lr);
- lr.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  if(b.getAttribute('aria-pressed')==='true')return;
-  location.href=b.dataset.href+(location.hash||'');
- }));
 })();
 
 

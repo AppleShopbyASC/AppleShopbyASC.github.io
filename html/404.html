@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<title>找不到頁面｜Mac 上手包</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root {
+    --page: #FAFAF7;
+    --cover: #F3EEE6;
+    --card: #FFFFFF;
+    --ink: #111418;
+    --ink2: #33373D;
+    --mute: #5A6068;
+    --hair: #E0E0D8;
+    --blue: #1F5FBF;
+    --blue-h: #174EA0;
+    --orange: #B8410E;
+    --green: #2E7A4C;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 18px;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    padding: 40px 32px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: var(--orange);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    line-height: 1.38;
+    font-weight: 800;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  p {
+    margin: 0 0 24px;
+    color: var(--ink2);
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn-p {
+    background: var(--blue);
+    color: #FFFFFF;
+  }
+  .btn-p:hover { background: var(--blue-h); }
+  .btn-s {
+    background: var(--cover);
+    color: var(--ink);
+    border: 1px solid var(--hair);
+  }
+  .btn:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .langs {
+    padding-top: 20px;
+    border-top: 1px solid var(--hair);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--mute);
+  }
+  .langs a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .nw { white-space: nowrap; }
+  .disc {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--mute);
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 32px 16px 48px; }
+    .card { padding: 28px 20px; }
+    h1 { font-size: 26px; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card" aria-labelledby="t404">
+    <span class="tag">404 · 找不到這個頁面</span>
+    <h1 id="t404">這個連結可能輸入有誤或已移動</h1>
+    <p>別擔心，你可以直接從下面回到《Mac 上手包》首頁，或是挑選你需要的指南繼續看。</p>
+    <div class="acts">
+      <a class="btn btn-p" href="/index.html">回 Mac 上手包首頁</a>
+      <a class="btn btn-s" href="/guide.html#ch-1">01 第一次用 Mac</a>
+      <a class="btn btn-s" href="/windows.html">02 從 Windows 換過來</a>
+    </div>
+    <nav class="langs" aria-label="其他語言入口">
+      <span>Other languages:</span>
+      <a href="/en/index.html" hreflang="en">English Home</a>
+      <a href="/vi/index.html" hreflang="vi">Trang chủ Tiếng Việt</a>
+    </nav>
+  </section>
+  <p class="disc">本指南為門市交機輔助教學，非 Apple 官方網站；Apple、Mac、macOS 與相關圖示<span class="nw">皆為 Apple Inc. 商標。</span></p>
+</main>
+</body>
+</html>

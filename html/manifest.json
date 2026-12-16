@@ -1,0 +1,19 @@
+{
+  "name": "Mac 上手包",
+  "short_name": "Mac 上手包",
+  "description": "專為新購 Mac 顧客打造的圖解指南：12 章新手上手分享包與 10 章 Windows 換 Mac 速查對照，離線也能閱讀。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#1F5FBF",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

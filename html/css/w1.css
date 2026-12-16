@@ -3500,4 +3500,9 @@ html:lang(vi).book .w1 :is(p,li,.d,.t,.tag,h3,td,th,figcaption,.kq,.lead,summary
  .w1 .hero h1{font-size:36px;line-height:1.25}
 }
 
+/* ---------- footer trademark & non-official disclaimer ---------- */
+.foot{flex-wrap:wrap}
+.foot .disc{flex:1 0 100%;margin:4px 0 0;font-size:14px;line-height:1.75;color:var(--mute);text-wrap:pretty}
+
+
 
